@@ -1,77 +1,41 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { menuItems } from '../../data/content';
-import './Footer.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        <div className="footer-content">
-          <div className="footer-section">
-            <Link to="/" className="footer-logo">
-              Blog Lifestyle
-            </Link>
-            <p className="footer-description">
-              A space dedicated to travels, interiors, personal development, and healthy food.
-            </p>
-          </div>
+    <footer className="bg-surface py-3xl">
+      <div className="max-w-container mx-auto px-8">
+        <nav className="flex flex-wrap justify-center items-center gap-lg mb-xl">
+          <Link to="/" className="font-primary text-sm text-text-secondary no-underline transition-colors duration-fast hover:text-primary">Home</Link>
+          <Link to="/about" className="font-primary text-sm text-text-secondary no-underline transition-colors duration-fast hover:text-primary">About me</Link>
+          <Link to="/gallery" className="font-primary text-sm text-text-secondary no-underline transition-colors duration-fast hover:text-primary">Gallery</Link>
+          <Link to="/cooperation" className="font-primary text-sm text-text-secondary no-underline transition-colors duration-fast hover:text-primary">Cooperation</Link>
+        </nav>
 
-          <div className="footer-section">
-            <h3 className="footer-title">Quick Links</h3>
-            <ul className="footer-links">
-              {menuItems.map((item) => (
-                <li key={item.id}>
-                  {item.children ? (
-                    <>
-                      <span className="footer-link-label">{item.label}</span>
-                      <ul className="footer-sublinks">
-                        {item.children.map((child) => (
-                          <li key={child.id}>
-                            <Link to={child.path} className="footer-link">
-                              {child.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  ) : (
-                    <Link to={item.path} className="footer-link">
-                      {item.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="footer-section">
-            <h3 className="footer-title">Follow us</h3>
-            <div className="footer-social">
-              <a href="https://facebook.com" className="social-link" aria-label="Facebook">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18 2h-3a5 5 0 0-5-5v14a5 5 0 0 0 5 5H5a5 5 0 0 0-5-5V5a5 5 0 0 0 5-5h14zm0 16h3a3 3 0 0 0-3-3v6a3 3 0 0 0 3-3H3z"/>
-                </svg>
-              </a>
-              <a href="https://instagram.com" className="social-link" aria-label="Instagram">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2.163c3.204 0 6.837 2.836 6.837 5.824 0 6.837-2.836-6.837-6.837H6.837C3.204 0 0 2.163 0 6.837 0 6.837 5.824 0 6.837-2.836-6.837-6.837H6.837zm-4.088 0c1.073 0 1.938 2.836 1.938 2.836 0 4.088 0 4.088-1.938 4.088-4.088-1.938-2.836-4.088-2.836-4.088H6.837v-6.837c0-1.073-1.938-2.836-1.938-2.836-4.088-4.088-4.088-4.088-1.938-2.836-4.088-2.836-4.088H6.837z"/>
-                </svg>
-              </a>
-              <a href="https://twitter.com" className="social-link" aria-label="Twitter">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M23 3a10 10 0 1-1 0 10 10v6a1 1 0 0 0-1-1H4a1 1 0 0 0-1-1V4a1 1 0 0 0 1-1h18a1 1 0 0 0 1-1V4a1 1 0 0 0 1-1zm-5 0a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1V4a1 1 0 0 0 1-1h18a1 1 0 0 0 1-1V4a1 1 0 0 0 1-1z"/>
-                </svg>
-              </a>
-            </div>
-          </div>
+        <div className="flex justify-center items-center gap-lg mb-xl">
+          <a href="https://facebook.com" className="text-text-secondary transition-colors duration-fast hover:text-primary" aria-label="Facebook">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="https://instagram.com" className="text-text-secondary transition-colors duration-fast hover:text-primary" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="https://twitter.com" className="text-text-secondary transition-colors duration-fast hover:text-primary" aria-label="Twitter">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+            </svg>
+          </a>
         </div>
 
-        <div className="footer-bottom">
-          <p className="footer-copyright">
-            © {currentYear} Blog Lifestyle. All rights reserved.
-          </p>
+        <div className="text-center">
+          <p className="font-primary text-xs text-text-tertiary m-0">&copy; {currentYear} Lifestyle Blog. All rights reserved.</p>
         </div>
       </div>
     </footer>
